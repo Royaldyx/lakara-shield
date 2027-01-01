@@ -2,6 +2,10 @@
 
 Pemblokir iklan, pelacak, dan situs berisiko buat Chrome, Edge, Brave (Manifest V3, Chrome 121 ke atas).
 
+![Tutorial Lakara Shield](docs/demo.gif)
+
+Direkam dari ekstensinya langsung, pakai situs contoh buatan sendiri. Hasil di situs lain tergantung daftar filter. Versi MP4: [docs/demo.mp4](docs/demo.mp4)
+
 ## Download
 
 1. Ambil `lakara-shield-1.0.0.zip` dari [Releases](https://github.com/Royaldyx/lakara-shield/releases/latest)

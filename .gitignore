@@ -1,0 +1,5 @@
+node_modules/
+build-tmp/
+arsip/
+_metadata/
+*.zip

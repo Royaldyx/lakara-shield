@@ -1,0 +1,19 @@
+{
+  "name": "lakara-shield",
+  "version": "1.0.0",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "description": "Pemblokir iklan dan pelacak MV3 punya Lakara",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "update-filter": "npm install --no-audit --no-fund @adguard/dnr-rulesets@7 && node tools/build.mjs"
+  },
+  "dependencies": {
+    "@adguard/dnr-rulesets": "^7.0.20261228003845",
+    "@adguard/tswebextension": "^8.0.3"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "manifest_version": 3,
+  "name": "Lakara Shield",
+  "short_name": "Shield",
+  "version": "1.0.0",
+  "minimum_chrome_version": "121",
+  "description": "Blokir iklan, pelacak, dan situs berisiko. Punya filter khusus situs Indonesia.",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Lakara Shield",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "declarativeNetRequest",
+    "declarativeNetRequestFeedback",
+    "webRequest",
+    "webNavigation",
+    "scripting",
+    "storage",
+    "unlimitedStorage",
+    "tabs",
+    "cookies",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "all_frames": true,
+      "match_about_blank": true,
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "/web-accessible-resources/*"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "use_dynamic_url": true
+    },
+    {
+      "resources": [
+        "blocked.html"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ]
+    }
+  ],
+  "commands": {
+    "toggle-site": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Buka atau tutup pintu di situs ini"
+    }
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ruleset_2",
+        "enabled": false,
+        "path": "filters/declarative/ruleset_2/ruleset_2.json"
+      },
+      {
+        "id": "ruleset_120",
+        "enabled": false,
+        "path": "filters/declarative/ruleset_120/ruleset_120.json"
+      },
+      {
+        "id": "ruleset_3",
+        "enabled": false,
+        "path": "filters/declarative/ruleset_3/ruleset_3.json"
+      },
+      {
+        "id": "ruleset_17",
+        "enabled": false,
+        "path": "filters/declarative/ruleset_17/ruleset_17.json"
+      },
+      {
+        "id": "ruleset_257",
+        "enabled": false,
+        "path": "filters/declarative/ruleset_257/ruleset_257.json"
+      },
+      {
+        "id": "ruleset_256",
+        "enabled": false,
+        "path": "filters/declarative/ruleset_256/ruleset_256.json"
+      },
+      {
+        "id": "ruleset_208",
+        "enabled": false,
+        "path": "filters/declarative/ruleset_208/ruleset_208.json"
+      },
+      {
+        "id": "ruleset_19",
+        "enabled": false,
+        "path": "filters/declarative/ruleset_19/ruleset_19.json"
+      },
+      {
+        "id": "ruleset_18",
+        "enabled": false,
+        "path": "filters/declarative/ruleset_18/ruleset_18.json"
+      },
+      {
+        "id": "ruleset_20",
+        "enabled": false,
+        "path": "filters/declarative/ruleset_20/ruleset_20.json"
+      },
+      {
+        "id": "ruleset_22",
+        "enabled": false,
+        "path": "filters/declarative/ruleset_22/ruleset_22.json"
+      },
+      {
+        "id": "ruleset_21",
+        "enabled": false,
+        "path": "filters/declarative/ruleset_21/ruleset_21.json"
+      },
+      {
+        "id": "ruleset_4",
+        "enabled": false,
+        "path": "filters/declarative/ruleset_4/ruleset_4.json"
+      },
+      {
+        "id": "ruleset_7",
+        "enabled": false,
+        "path": "filters/declarative/ruleset_7/ruleset_7.json"
+      },
+      {
+        "id": "ruleset_227",
+        "enabled": false,
+        "path": "filters/declarative/ruleset_227/ruleset_227.json"
+      },
+      {
+        "id": "ruleset_224",
+        "enabled": false,
+        "path": "filters/declarative/ruleset_224/ruleset_224.json"
+      },
+      {
+        "id": "ruleset_202",
+        "enabled": false,
+        "path": "filters/declarative/ruleset_202/ruleset_202.json"
+      },
+      {
+        "id": "ruleset_214",
+        "enabled": false,
+        "path": "filters/declarative/ruleset_214/ruleset_214.json"
+      },
+      {
+        "id": "ruleset_253",
+        "enabled": false,
+        "path": "filters/declarative/ruleset_253/ruleset_253.json"
+      },
+      {
+        "id": "ruleset_1",
+        "enabled": false,
+        "path": "filters/declarative/ruleset_1/ruleset_1.json"
+      },
+      {
+        "id": "ruleset_9",
+        "enabled": false,
+        "path": "filters/declarative/ruleset_9/ruleset_9.json"
+      }
+    ]
+  }
+}
